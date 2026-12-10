@@ -11,7 +11,7 @@ For each request, the trusted server must:
 4. Set `app.user_id` and `app.workspace_id` using parameterized `set_config(..., true)` calls (the final `true` makes values transaction-local).
 5. Perform all tenant reads and writes inside that transaction, then commit or roll back.
 
-Never accept either setting from a browser request. Never expose the database credential to the browser. Use a separate migration role and a restricted runtime role. The function owner must be a controlled database role, not the runtime role. Review grants and function ownership for the chosen PostgreSQL host before production.
+Never accept either setting from a browser request. Never expose the database credential to the browser. Use a separate migration role and a restricted runtime role. Because PostgreSQL custom settings are mutable by the active database session, this pattern is a trusted-server tenant-filter backstop, not a cryptographic identity boundary. It does not defend against a compromised application process or arbitrary SQL execution under the runtime role. For stronger isolation, evaluate database-verified signed identity claims or separate database roles before enterprise release. The function owner must be a controlled database role, not the runtime role. Review grants and function ownership for the chosen PostgreSQL host before production.
 
 The migration intentionally does not define workspace provisioning, owner/admin member management, or authentication. Those must be implemented in the trusted server layer before onboarding real tenants. Do not treat enabling RLS alone as a complete security review.
 
