@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const capabilities = [
   { name: "AI receptionist", detail: "Answer inbound calls, capture enquiries and route people to the right place.", status: "MVP priority" },
   { name: "Appointment setter", detail: "Check availability, book appointments and handle rescheduling.", status: "MVP priority" },
@@ -11,7 +13,7 @@ export default function Home() {
   return (
     <main className="shell">
       <nav className="topbar">
-        <a className="brand" href="/">MASTER AGENT <span>OS</span></a>
+        <Link className="brand" href="/">MASTER AGENT <span>OS</span></Link>
         <span className="environment">FOUNDATION / NOT CONNECTED TO LIVE TELEPHONY</span>
       </nav>
       <section className="hero">
@@ -19,8 +21,8 @@ export default function Home() {
         <h1>One team.<br /><em>More conversations handled.</em></h1>
         <p className="intro">A practical AI call-centre workspace for answering customers, booking appointments, qualifying enquiries and keeping follow-ups organised.</p>
         <div className="actions">
-          <a className="primary" href="#agents">Explore the agent team</a>
-          <a className="secondary" href="#approach">How it works</a>
+          <Link className="primary" href="#agents">Explore the agent team</Link>
+          <Link className="secondary" href="#approach">How it works</Link>
         </div>
       </section>
       <section className="metrics" aria-label="Product principles">
