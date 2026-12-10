@@ -42,4 +42,16 @@ test("requires an approved jurisdiction policy", () => {
   assert.equal(result.decision, "REVIEW");
 });
 
-test("requires permission evidence to cover the requested purpose", () => {\n  const result = evaluateOutboundEligibility({ ...eligible, purpose: "marketing", evidenceCoversPurpose: false });\n  assert.equal(result.decision, "REVIEW");\n  assert.ok(result.reasons.includes("permission_does_not_cover_requested_purpose"));\n});\n\ntest("blocks attempts outside the permitted calling window", () => {\n  assert.equal(evaluateOutboundEligibility({ ...eligible, withinCallingWindow: false }).decision, "BLOCK");\n});\n\ntest("blocks attempts that exceed the frequency cap", () => {\n  assert.equal(evaluateOutboundEligibility({ ...eligible, frequencyCapPassed: false }).decision, "BLOCK");\n});\n
+test("requires permission evidence to cover the requested purpose", () => {
+  const result = evaluateOutboundEligibility({ ...eligible, purpose: "marketing", evidenceCoversPurpose: false });
+  assert.equal(result.decision, "REVIEW");
+  assert.ok(result.reasons.includes("permission_does_not_cover_requested_purpose"));
+});
+
+test("blocks attempts outside the permitted calling window", () => {
+  assert.equal(evaluateOutboundEligibility({ ...eligible, withinCallingWindow: false }).decision, "BLOCK");
+});
+
+test("blocks attempts that exceed the frequency cap", () => {
+  assert.equal(evaluateOutboundEligibility({ ...eligible, frequencyCapPassed: false }).decision, "BLOCK");
+});
