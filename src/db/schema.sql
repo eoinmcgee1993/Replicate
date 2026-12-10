@@ -74,3 +74,35 @@ create table if not exists calls (
 
 create index if not exists calls_workspace_created_idx on calls(workspace_id, created_at desc);
 create index if not exists contacts_workspace_phone_idx on contacts(workspace_id, phone_e164);
+
+create table if not exists contact_permissions (
+  id uuid primary key default gen_random_uuid(),
+  workspace_id uuid not null references workspaces(id) on delete cascade,
+  contact_id uuid not null,
+  channel text not null check (channel in ('voice','sms','email')),
+  purpose text not null,
+  jurisdiction char(2),
+  evidence_type text not null,
+  evidence_reference text,
+  captured_at timestamptz,
+  expires_at timestamptz,
+  withdrawn_at timestamptz,
+  created_at timestamptz not null default now(),
+  foreign key (workspace_id, contact_id) references contacts(workspace_id, id)
+);
+
+create table if not exists audit_events (
+  id uuid primary key default gen_random_uuid(),
+  workspace_id uuid not null references workspaces(id) on delete cascade,
+  actor_type text not null check (actor_type in ('user','agent','system','provider')),
+  actor_id text,
+  action text not null,
+  target_type text,
+  target_id text,
+  decision text,
+  metadata jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists permissions_workspace_contact_idx on contact_permissions(workspace_id, contact_id, channel, purpose);
+create index if not exists audit_workspace_created_idx on audit_events(workspace_id, created_at desc);
