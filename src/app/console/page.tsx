@@ -41,7 +41,7 @@ export default function ConsolePage() {
         <header className="console-header"><div><p className="eyebrow">WORKSPACE / OVERVIEW</p><h1>Good work starts<br />with a clear desk.</h1></div><span className="demo-pill">INTERACTIVE DEMO</span></header>
         <section className="console-stats" id="overview">
           <article><span>Calls today</span><strong>0</strong><small>Waiting for connection</small></article>
-          <article><span>Active agents</span><strong>0</strong><small>Drafts don't take calls</small></article>
+          <article><span>Active agents</span><strong>0</strong><small>Drafts don&apos;t take calls</small></article>
           <article><span>Appointments</span><strong>0</strong><small>No calendar connected</small></article>
           <article><span>Outbound status</span><strong className="safe-state">OFF</strong><small>Permission checks required</small></article>
         </section>
@@ -69,7 +69,7 @@ export default function ConsolePage() {
         <section className="console-lower">
           <article id="calls"><p className="eyebrow">CALL ACTIVITY</p><h3>Nothing ringing. Yet.</h3><p>Once a voice provider is connected, inbound and approved outbound calls will appear here with outcomes, transcripts and handoff history.</p></article>
           <article id="controls"><p className="eyebrow">SAFETY CONTROLS</p><h3>Human control stays in the loop.</h3><p>Outbound is disabled. Permission evidence, suppression checks, calling windows, frequency limits and AI disclosure must pass before a campaign can run.</p></article>
-          <article id="contacts"><p className="eyebrow">CONTACTS</p><h3>Your customer list, not a scraped dial list.</h3><p>Contacts will be imported with source, purpose and permission history. A public phone number alone won't count as consent.</p></article>
+          <article id="contacts"><p className="eyebrow">CONTACTS</p><h3>Your customer list, not a scraped dial list.</h3><p>Contacts will be imported with source, purpose and permission history. A public phone number alone won&apos;t count as consent.</p></article>
         </section>
         <footer><Link href="/">← Back to product overview</Link><span>Prototype only · No calls, billing or data are sent</span></footer>
       </section>
