@@ -23,6 +23,7 @@ export default function Home() {
         <div className="actions">
           <Link className="primary" href="#agents">Explore the agent team</Link>
           <Link className="secondary" href="#approach">How it works</Link>
+          <Link className="secondary" href="/console">Open workspace demo</Link>
         </div>
       </section>
       <section className="metrics" aria-label="Product principles">
