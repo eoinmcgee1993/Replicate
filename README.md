@@ -2,7 +2,7 @@
 
 An independent, modular AI communications and call-centre platform for solopreneurs, small businesses, growing teams and enterprise operators.
 
-**Build status:** foundation branch. No production deployment, paid provider connection, live telephony, or customer data is configured.
+**Build status:** foundation branch. The local workspace prototype is available at `/console`. No production deployment, paid provider connection, live telephony, or customer data is configured.
 
 ## Product direction
 
@@ -29,20 +29,20 @@ One workspace for inbound reception, approved outbound follow-up, appointment se
 
 ## Local development
 
-Requirements: Node.js 20.9+, pnpm.
+Requirements: Node.js 22+, npm.
 
 ```bash
-pnpm install
-pnpm dev
+npm install
+npm run dev
 ```
 
 Run checks:
 
 ```bash
-pnpm typecheck
-pnpm test
-pnpm lint
-pnpm build
+npm run typecheck
+npm test
+npm run lint
+npm run build
 ```
 
 The UI foundation is intentionally provider-free. Configure integrations only after reviewing pricing, data-processing terms, regional coverage and legal suitability.
@@ -56,4 +56,4 @@ The UI foundation is intentionally provider-free. Configure integrations only af
 - AI identity disclosure, recording notices and lawful recording configuration are required where applicable.
 - Human handoff must remain available for sensitive, ambiguous or high-impact situations.
 
-See `docs/` for requirements, architecture, data model, compliance design and delivery plan.
+See `docs/` for requirements, architecture, data model, workspace isolation, commercial model, provider evaluation, compliance design and delivery plan.
