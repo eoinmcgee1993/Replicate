@@ -53,3 +53,15 @@ AI-generated voices can be treated as artificial or prerecorded voices under the
 ## Release gate
 
 No jurisdiction is enabled until counsel-reviewed policy configuration, test cases, evidence capture, suppression workflow, disclosure and monitoring are complete.
+
+## Primary source references
+
+These links are starting points for counsel and policy owners. They do not replace a current jurisdiction-by-jurisdiction legal review.
+
+- Ireland DPC, mobile marketing calls: https://www.dataprotection.ie/en/faqs/direct-marketing/can-my-mobile-phone-be-targeted-marketing-phone-calls
+- Ireland DPC, National Directory Database FAQs: https://dataprotection.ie/en/organisations/rules-electronic-and-direct-marketing/ndd-faqs
+- Ireland DPC, electronic direct marketing rules: https://www.dataprotection.ie/en/faqs/direct-marketing/what-rules-apply-electronic-direct-marketing
+- EU AI Act, Regulation (EU) 2024/1689, Article 50 and Article 113: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+- US FCC Declaratory Ruling FCC 24-17 on AI-generated voices under the TCPA: https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf
+
+The Irish DPC distinguishes mobile and landline rules and explains the NDD opt-out register. The EU AI Act requires people to be informed when directly interacting with an AI system unless that is obvious in context. The FCC has confirmed that AI-generated human voices fall within the TCPA's artificial or prerecorded voice restrictions. The exact obligations and exceptions depend on the call, recipient, purpose and jurisdiction.
