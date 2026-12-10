@@ -2,12 +2,12 @@ name: Master Agent OS CI
 
 on:
   push:
-    branches: [main, "build/**"]
+    branches: [main]
   pull_request:
     branches: [main]
 
 concurrency:
-  group: master-agent-os-${{ github.workflow }}-${{ github.ref }}
+  group: master-agent-os-${{ github.workflow }}-${{ github.event.pull_request.head.ref || github.ref }}
   cancel-in-progress: true
 
 jobs:
