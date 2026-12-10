@@ -8,6 +8,7 @@ export interface OutboundEligibilityInput {
   purpose: ContactPurpose;
   evidencePresent: boolean;
   evidenceCurrent: boolean;
+  evidenceCoversPurpose: boolean;
   suppressionMatch: boolean;
   optedOut: boolean;
   withinCallingWindow: boolean;
@@ -42,6 +43,7 @@ export function evaluateOutboundEligibility(
   if (!input.recipientJurisdiction) review.push("recipient_jurisdiction_unknown");
   if (!input.evidencePresent) review.push("contact_permission_evidence_missing");
   if (!input.evidenceCurrent) review.push("contact_permission_evidence_not_current");
+  if (!input.evidenceCoversPurpose) review.push("permission_does_not_cover_requested_purpose");
   if (!input.callerIdentityVerified) review.push("caller_identity_not_verified");
   if (!input.aiDisclosureConfigured) review.push("ai_disclosure_not_configured");
 
